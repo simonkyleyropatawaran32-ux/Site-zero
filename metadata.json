@@ -1,0 +1,6 @@
+{
+  "name": "Site Zero — Strategic Command",
+  "description": "Hyper-realistic 3D first-person nuclear missile launch & bunker survival simulation with procedural forest, lake, grass, enterable underground bunker, ICBM launch pad, and joystick controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated player account record for cloud saves",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "FacilitySave": {
+      "title": "Facility Cloud Save",
+      "description": "Saved Site Zero facility progress, currency, fuel, and unlocked warheads for an authenticated user",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "progressPercent": {
+          "type": "number"
+        },
+        "cash": {
+          "type": "number"
+        },
+        "uraniumKg": {
+          "type": "number"
+        },
+        "generatorLevel": {
+          "type": "number"
+        },
+        "siloFuelLiters": {
+          "type": "number"
+        },
+        "fuelBufferLiters": {
+          "type": "number"
+        },
+        "fuelGenLevel": {
+          "type": "number"
+        },
+        "bunkerPassword": {
+          "type": "string",
+          "maxLength": 4,
+          "pattern": "^([0-9]{4})?$"
+        },
+        "unlockedMissiles": {
+          "type": "array"
+        },
+        "selectedMissileId": {
+          "type": "string",
+          "enum": ["fission_mk1", "mirv_vanguard", "cobalt_goliath", "helios_omega"]
+        },
+        "blastCount": {
+          "type": "number"
+        },
+        "hasEarnedCash": {
+          "type": "boolean"
+        },
+        "hasFueledSilo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "progressPercent",
+        "cash",
+        "uraniumKg",
+        "generatorLevel",
+        "siloFuelLiters",
+        "fuelBufferLiters",
+        "fuelGenLevel",
+        "bunkerPassword",
+        "unlockedMissiles",
+        "selectedMissileId",
+        "blastCount",
+        "hasEarnedCash",
+        "hasFueledSilo",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile document keyed by Firebase Auth UID"
+    },
+    "/users/{userId}/saves/{saveId}": {
+      "schema": { "$ref": "#/entities/FacilitySave" },
+      "description": "Cloud progress save slot owned by the authenticated player"
+    }
+  }
+}
